@@ -15,3 +15,18 @@ plugins:
   - jekyll-sitemap
 include:
   - assets/css/custom.css
+defaults:
+  # Keep utility and ownership-verification files available, but do not submit
+  # them as public content through the generated sitemap.
+  - scope:
+      path: "connect/index.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "google80c1ee605df6e3a0.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "google97535fd55895c576.html"
+    values:
+      sitemap: false
