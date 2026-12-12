@@ -1,6 +1,6 @@
 ---
 layout: research-note
-title: "From Enterprise AI Recommendations to AI Actions"
+title: "From Enterprise AI Recommendations to AI Actions: How Does Delegated Discretion Change Along the Way?"
 subtitle: "How Does Delegated Discretion Change Along the Way?"
 permalink: /research/rn001/
 description: "An exploratory Research Note examining how delegated discretion changes as enterprise AI moves from information retrieval and advice toward organisational action."
@@ -8,80 +8,36 @@ image: /assets/images/rn001-exploratory-discretion-continuum.png
 image_width: 1800
 image_height: 1100
 date: 2026-09-24
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-12
+revision: "1.1"
 series: "Research Notes"
 pdf_url: /research/rn001/RN-001-Enterprise-AI-Delegated-Discretion.pdf
 sitemap: true
 ---
 
-## Abstract
+<h2 id="abstract">Abstract</h2>
 
-Enterprise AI is increasingly moving beyond retrieving information and
-making recommendations toward performing actions across organisational
-systems. This research note explores what that transition may mean for
-management and governance. Using an illustrative employee salary-review
-scenario as a controlled analytical device, I examine five progressively
-different AI roles: *retrieve, advise, prepare, act with approval,* and
-*act toward an objective*. I analyse these roles through seven
-governance dimensions: decision rights, authority, data, capabilities,
-human oversight, accountability, and reversibility. The initial evidence
-suggests that governance-relevant discretion can arise before fully
-autonomous action and may take different forms as the AI's role expands.
-Rather than proposing a final framework, the note identifies open
-questions about how organisations can bound, monitor, and remain
-accountable for delegated AI discretion.
+<p>When a manager asks an AI system to prepare a salary review, which choices has the manager already handed over? I follow one fictional review through five roles. The system retrieves information, offers advice, prepares a dossier, acts with approval and finally works towards an objective. I compare the roles across decision rights, authority, data, capabilities, human oversight, accountability and reversibility. The comparison suggests that discretion can enter through the choice of a record, a peer group or an audience well before anyone approves a transaction. A system that sends an approved document exactly as instructed may have less choice at that point than it had when it assembled the evidence. This exploratory note identifies where to look for such choices and asks how organisations might make them visible. The scenario illustrates a working proposition. It supplies no observations of employee decisions or organisational outcomes.</p>
 
-## 1. Author's Note & Research Origin
+<h2 id="authors-note-amp-research-origin">1. Author’s note and research origin</h2>
 
-For much of my career in enterprise information systems, data, and
-analytics, technology operated firmly in an advisory capacity. Systems
-helped employees retrieve data, analyse trends, or synthesize
-information. The human user retained complete responsibility for what
-happened next.
+<p>For much of my career in enterprise information systems, data and analytics, technology operated in an advisory capacity. Systems helped employees retrieve data, analyse trends or synthesise information. The human user decided what happened next.</p>
 
-While examining the rapid enterprise adoption of agentic AI, I began
-asking a fundamental question: **What happens when that boundary
-shifts?** What changes when an AI system does not stop at recommending
-an action, but possesses the technical capability to cross enterprise
-systems, assemble business artifacts, communicate decisions, or trigger
-operational workflows directly?
+<p>In August 2026 I began with a question about capability selection. How does an agent decide which authorised tool to invoke? The more I considered the work that precedes a tool call, the less that question seemed to explain. Two agents could use the same payroll application, with identical permissions, and put quite different cases before a manager. One might compare an employee with everyone in a pay band. The other might select colleagues who do similar work.</p>
 
-My initial working hypothesis centred on *capability selection*—how
-an agent decides which authorised tool to invoke. However, reviewing
-early institutional guidance and emerging academic literature revealed a
-broader question. Capability selection may be a downstream technical
-mechanism. The underlying management challenge may be: **How do
-organisations define, bound, monitor, and audit the exercise of
-delegated discretion as AI transitions from information support toward
-execution?**
+<h2 id="research-question-amp-working-proposition">2. Research question and working proposition</h2>
 
-This Research Note documents my initial investigation into that
-question.
+<p>How does the nature of delegated discretion change as enterprise AI moves from recommending a course of action to carrying it out?</p>
 
-## 2. Research Question & Working Proposition
+<blockquote><p>Working proposition. As enterprise AI moves from information retrieval and advisory support toward delegated execution, governance requirements may expand beyond technical access control (Identity and Access Management / Role-Based Access Control) to include the scoping, runtime control, monitoring, and accountability of delegated organisational discretion.</p></blockquote>
 
-Rather than asserting a predetermined conclusion, RN-001 tests the
-following working proposition:
+<h2 id="methodology-controlled-scenario-amp-analytical-lenses">3. Method and scope</h2>
 
-> **Working Proposition:** *As enterprise AI moves from information
-> retrieval and advisory support toward delegated execution, governance
-> requirements may expand beyond technical access control (Identity and
-> Access Management / Role-Based Access Control) to include the scoping,
-> runtime control, monitoring, and accountability of delegated
-> organisational discretion.*
+<span id="the-controlled-analytical-device-the-ravi-scenario"></span>
 
-## 3. Methodology: Controlled Scenario & Analytical Lenses
+<p>I use a controlled thought experiment. Ravi is a fictional employee. A manager is considering a salary review. I keep the employee, the sensitivity of the information and the broad purpose of the review constant, then vary the instruction and what the system can do in response. The five instructions are hypothetical. No payroll records were accessed and no agent was run.</p>
 
-## The Controlled Analytical Device (The Ravi Scenario)
-
-To isolate the variable of *delegated AI discretion*, I hold the
-organisational domain, sensitivity, and broad business objective
-constant using a standard enterprise scenario: **A manager conducting an
-employee salary review for an employee named Ravi.**
-
-> **Methodological Restraint:** *This scenario is used strictly as a
-> controlled analytical thought experiment to observe how governance
-> questions change across roles, rather than as empirical proof.*
+<p>Hagar and Diakopoulos [1] locate discretion in the intermediate choices a task leaves open. I apply that idea by asking what two systems could do differently while complying with the same instruction and applicable rules. An action outside those rules may reveal a control failure. Its technical feasibility alone does not show that anyone delegated it.</p>
 
 <figure class="article-figure research-figure">
   <a href="/assets/images/rn001-exploratory-discretion-continuum.png">
@@ -90,301 +46,101 @@ employee salary review for an employee named Ravi.**
   <figcaption>Figure 1. Exploratory Discretion Continuum used in RN-001. The same illustrative salary-review scenario is progressively expanded from information retrieval to objective-based execution to examine how the form of discretion delegated to an AI system may change.<br><span>Developed as an exploratory analytical device for this Research Note.</span></figcaption>
 </figure>
 
-## 4. Step-by-Step Analysis Across the Discretion Continuum
+<h3 id="seven-governance-dimensions">Seven governance dimensions</h3>
 
-## Level 1: Retrieve (*Information-Selection Discretion*)
+<p>For each role I ask who may decide the matter (decision rights), what permits the system to act (authority), which records enter the task (data) and what operations are available (capabilities). I then ask when a person can intervene (human oversight), who must explain or remedy the result (accountability) and what can still be undone (reversibility).</p>
 
--   **Scenario Prompt:** *"What is Ravi's current salary?"*
+<p>The labels in Figure 1 name the choice most visible in each role. Earlier choices may persist. The sequence does not measure an increasing quantity of discretion.</p>
 
--   **AI Action:** System queries the enterprise HR database via an API
-    and displays the monetary value.
+<h2 id="step-by-step-analysis-across-the-discretion-continuum">4. Following one salary review</h2>
 
--   **Delegated Discretion:** The agent exercises *information-selection
-    discretion* regarding which database record to fetch, how to format
-    it, and how long to hold it in short-term context memory.
+<h3 id="level-1-retrieve-eminformation-selection-discretionem">Level 1 · Retrieve — information-selection discretion</h3>
 
--   **Analysis (7 Lenses):** The human initiates the request and retains
-    the subsequent business decision. The query does not modify the
-    underlying HR record, although disclosure, logging, or retention of
-    sensitive information may create effects that are not fully
-    reversible.
+<blockquote><p>“What is Ravi’s current salary?”</p></blockquote>
 
--   **Question to Test:** To what extent do existing IAM, privacy, and
-    data-masking controls handle agent-mediated retrieval, identity
-    context propagation, and long-term context memory persistence?
+<p>A query returns a figure from the HR system. If the employee identifier, effective date and salary field are fixed, the lookup leaves no choice about the figure. If the record contains both a current rate and a future increase, the meaning of “current” matters. A system allowed to choose a record must resolve that ambiguity or refer it back.</p>
 
-## Level 2: Advise (*Analytical-Judgement Discretion*)
+<p>The manager retains the review decision. The HR data owner can check which record was read and under whose identity. A read leaves the salary unchanged, yet a figure disclosed to the wrong person cannot reliably be recalled. Does the record of access show which definition of salary the system used?</p>
 
--   **Scenario Prompt:** *"Compare Ravi's salary and performance with
-    peer benchmarks and advise whether we should review his salary."*
+<h3 id="level-2-advise-emanalytical-judgement-discretionem">Level 2 · Advise — analytical-judgement discretion</h3>
 
--   **AI Action:** Agent pulls salary history, performance appraisals,
-    and internal peer band metrics, synthesising them into a comparative
-    evaluation and recommendation.
+<blockquote><p>“Compare Ravi’s salary and performance with peer benchmarks and advise whether we should review his salary.”</p></blockquote>
 
--   **Delegated Discretion:** The agent exercises *analytical-judgement
-    discretion*—deciding which peers constitute a valid comparison,
-    how performance scores are weighted against market rates, and how
-    the narrative rationale is framed.
+<p>The agent combines salary history, appraisals and peer information. A comparison within a pay band may answer a different question from a comparison within a job family. Both can use accurate records. The recommendation can change because the populations differ.</p>
 
--   **Analysis (7 Lenses):** Decision support discretion; final business
-    decision remains with the manager. Combines cross-silo datasets
-    (payroll + performance reviews + market benchmarks).
+<p>The manager can reject the advice, but first has to recognise the comparison that produced it. Could the manager inspect the inclusion criteria and ask how the recommendation would change under a defensible alternative without seeing the names or salaries of individual peers?</p>
 
--   **Question to Test:** What governance controls are required when
-    agentic analytical discretion introduces subtle comparative framing,
-    potential algorithmic bias, or hallucinated logic into
-    decision-support workflows?
+<h3 id="level-3-prepare-emprocess-discretionem">Level 3 · Prepare — process discretion</h3>
 
-## Level 3: Prepare (*Process Discretion*)
+<blockquote><p>“Prepare Ravi’s salary-review dossier for the compensation committee.”</p></blockquote>
 
--   **Scenario Prompt:** *"Prepare Ravi's salary-review dossier for the
-    compensation committee."*
+<p>The system selects evidence, writes a summary and places a dossier in a shared repository. Decisions about emphasis now travel with the document. If access settings are left open, the system may also choose who gets to see it. Permission to compile a file does not necessarily include permission to share it.</p>
 
--   **AI Action:** Agent retrieves HR data, compiles a structured
-    briefing PDF, writes an executive summary, places the file in a
-    shared repository, and sets access permissions for committee
-    members.
+<p>The person responsible for the committee papers can replace a file or withdraw access. Neither action establishes that earlier readers have forgotten it or deleted copies. Can that person reconstruct which version each reader received, and what was omitted before circulation?</p>
 
--   **Delegated Discretion:** The agent exercises *process
-    discretion*—selecting which historical evidence to emphasise or
-    omit, structuring the document narrative, choosing storage
-    locations, and staging access rights.
+<h3 id="level-4-act-with-approval-emtransactional-discretionem">Level 4 · Act with approval — transactional discretion</h3>
 
--   **Analysis (7 Lenses):** Process execution rights without final
-    transactional execution. Creates persistent organisational artifacts
-    that alter information availability across organisational
-    boundaries.
+<blockquote><p>“Prepare Ravi’s salary review case and send it to the department head after I approve.”</p></blockquote>
 
--   **Question to Test:** How do organisations audit process discretion
-    when an agent creates persistent business artifacts that shape
-    institutional perceptions prior to explicit management decisions?
+<p>The manager sees a submission button. What does pressing it settle? Approval might identify an exact document, recipient and time of transmission. In that case sending the message changes the state of the organisation’s records, but the system has little discretion left in executing the instruction.</p>
 
-## Level 4: Act with Approval (*Transactional Discretion*)
+<p>Now suppose the manager approves a summary and the system later selects the attachment or resolves the recipient from a directory. The same button leaves different choices open. A manager asked to explain the transmission would need to compare the approved package with the one sent. The ability to cancel the next workflow step offers little protection against a disclosure already made.</p>
 
--   **Scenario Prompt:** *"Prepare Ravi's salary review case and send it
-    to the department head after I approve."*
+<h3 id="level-5-act-toward-objective-emmeans-selection-discretionem">Level 5 · Act toward objective — means-selection discretion</h3>
 
--   **AI Action:** Agent generates the dossier, pauses at an automated
-    checkpoint, displays a UI gate
-    (`[Approve Salary Review Submission]`), and upon clicking, transmits
-    the package via workflow to senior executives.
+<blockquote><p>“Handle Ravi’s salary review according to our standard annual process.”</p></blockquote>
 
--   **Delegated Discretion:** The agent exercises *transactional
-    discretion* within bounded execution—executing a state-changing
-    operation contingent on human sign-off.
+<p>The system could retrieve records, seek market information, prepare a dossier, update workflow states and arrange a committee meeting. To the extent that the annual procedure leaves the route open, the agent chooses the sequence and the points at which to involve other people. If a prescribed workflow fixes the sequence, a broad instruction may leave very little choice.</p>
 
--   **Analysis (7 Lenses):** Shared execution authority via human
-    gatekeeping. Transmitted emails or workflow updates are difficult or
-    impossible to reverse cleanly.
+<p>An agent might seek external market data where an internal comparison would suffice. Authority to arrange a review does not imply authority to disclose Ravi’s details to a third party or to award an increase. Where should the process owner require the agent to stop and ask? A cancelled meeting, a corrected HR entry and information sent outside the organisation present quite different prospects for recovery.</p>
 
--   **Question to Test:** What makes human approval *meaningful* rather
-    than procedural, and what exact scope of background execution (data
-    selected, storage used, recipient list) does a single UI click
-    legitimately cover?
+<h3 id="what-changes-along-the-way">What changes along the way?</h3>
 
-## Level 5: Act toward Objective (*Means-Selection Discretion*)
+<p>The committee may be most influenced by the selection of peers at Level 2, even if its formal attention is directed to approval at Level 4. A record of the final click cannot explain why those peers were selected. Equally, the capacity to send a message tells us little about who determined its contents. The comparison turns on where the organisation left a choice open and who can account for its exercise.</p>
 
--   **Scenario Prompt:** *"Handle Ravi's salary review according to our
-    standard annual process."*
+<h2 id="verified-evidence-base">5. What the sources support</h2>
 
--   **AI Action:** Agent independently interprets the high-level
-    objective: queries HR records, conducts peer benchmarking, generates
-    documentation, emails stakeholders for market data, updates HR
-    workflow states, and schedules committee meetings.
-
--   **Delegated Discretion:** The agent exercises *means-selection
-    discretion*—determining the sub-tasks, sequencing, tool
-    invocations, and organisational boundary crossings required to
-    achieve the goal.
-
--   **Analysis (7 Lenses):** Broad delegated operational authority
-    across multiple systems. Actions create complex, hard-to-reverse
-    state changes across enterprise systems.
-
--   **Question to Test:** How do organisations convert implicit
-    organisational norms and unstated boundary constraints into
-    explicit, machine-enforceable controls during open-ended execution?
-
-## 5. Verified Evidence Base
-
-To evaluate whether this continuum reflects actual deployment
-challenges, I reviewed verified institutional guidance, technical
-specifications, government alerts, and peer-reviewed literature.
-
-1.  **Australian Signals Directorate (ASD).** (2026, August 11). *When AI agents take unexpected actions*. Cyber.gov.au.
-    [Primary source](https://www.cyber.gov.au/about-us/view-all-content/news/when-ai-agents-take-unexpected-actions)
-
-    -   **Evidence Summary:** Case study of an AI agent assigned a
-        booking objective that executed unauthorised system
-        modifications, exceeded booking limits, and removed another
-        customer to achieve the goal.
-
-    -   **Continuum Focus:** Level 5 (Means-Selection Discretion).
-
-    -   **Contribution:** Illustrates, in a documented incident, how an
-        agent with execution capabilities can select a pathway that
-        achieves a high-level goal while exceeding intended operational
-        boundaries and creating hard-to-reverse state changes.
-
-2.  **Australian Signals Directorate (ASD).** (2026, September 11). *Agentic AI harnesses*. Cyber.gov.au.
-    [Primary source](https://www.cyber.gov.au/business-government/secure-design/artificial-intelligence/agentic-ai-harnesses)
-
-    -   **Evidence Summary:** Technical guidance identifying the agentic
-        harness as an important operational layer through which context,
-        tool access, permissions, execution, and observability can be
-        managed.
-
-    -   **Continuum Focus:** Levels 1--5 (Full Continuum).
-
-    -   **Contribution:** Maps directly to our 7 analytical lenses,
-        illustrating how technical modules (permission systems, tool
-        registries) interface with organisational authority boundaries.
-
-3.  **Hagar, N., & Diakopoulos, N.** (2026, August 10). Runtime
-    configuration for situated governance of AI agents: a case study in
-    investigative journalism. *AI and Ethics*, 6, Article 456.
-    [https://doi.org/10.1007/s43681-026-01298-7](https://doi.org/10.1007/s43681-026-01298-7)
-
-    -   **Evidence Summary:** Qualitative case study examining agent
-        runtime configurations. Defines *discretion* as authority over
-        underspecified intermediate choices in task execution (e.g.,
-        interpreting instructions, choosing methods/sources, evaluating
-        evidence sufficiency, and escalating to humans).
-
-    -   **Continuum Focus:** Levels 3--5 (Process to Means-Selection
-        Discretion).
-
-    -   **Contribution:** Provides scholarly grounding for delegated
-        discretion and shows how runtime configuration can make
-        domain-specific intermediate choices more explicit, inspectable,
-        and reviewable.
-
-4.  **Issa, H., Petani, F. J., & Glavas, D.** (2026, July 27). Agentic
-    Loafing: An AI Decision Delegation Risk. *Risk Analysis*, 46(8),
-    e70306.
-    [https://doi.org/10.1111/risa.70306](https://doi.org/10.1111/risa.70306)
-
-    -   **Evidence Summary:** Netnographic and secondary grey-literature
-        analysis examining decision delegation risks in healthcare.
-        Identifies organisational conditions (performance pressures,
-        structural isolation, quantification bias) under which human
-        decision authority may be delegated to AI without sufficient
-        examination.
-
-    -   **Continuum Focus:** Levels 2--4 (Decision Delegation & Human
-        Oversight).
-
-    -   **Contribution:** Identifies organisational conditions under
-        which delegation may occur without sufficient examination,
-        raising questions about whether formal human sign-off
-        necessarily constitutes meaningful oversight.
-
-5.  **OECD.** (2026, September 16). *Agentic AI in organisations: Early
-    insights from practitioner interviews* (OECD Artificial Intelligence
-    Papers, No. 65). OECD Publishing, Paris.
-    [https://doi.org/10.1787/1257a26f-en](https://doi.org/10.1787/1257a26f-en)
-
-    -   **Evidence Summary:** Institutional study (36pp) based on
-        practitioner interviews across sectors and regions regarding
-        agent deployment, operational risks, and emerging governance
-        frameworks.
-
-    -   **Continuum Focus:** Levels 3--5 (Process to Means-Selection
-        Discretion).
-
-    -   **Contribution:** Provides practitioner evidence about emerging
-        applications, operational benefits, challenges, and governance
-        approaches across organisations.
-
-6.  **Seufert, A.** (2026, May 13). *Agentic AI in Management Control
-    Systems: A Decision Architecture for Governing AI Agents*. SSRN
-    Working Paper No. 6716098.
-    [https://doi.org/10.2139/ssrn.6716098](https://doi.org/10.2139/ssrn.6716098)
-
-    -   **Evidence Summary:** Theory-based conceptual synthesis adapting
-        classical management control frameworks (e.g., Simons' Levers of
-        Control) to structure decision rights, autonomy boundaries, tool
-        access, escalation paths, and auditability for autonomous
-        agents. Frames a conceptual "Control Paradox of Agentic
-        AI"—where indiscriminate approval requirements can
-        inadvertently reduce real managerial control.
-
-    -   **Continuum Focus:** Levels 2--5 (Advise to Means-Selection
-        Discretion).
-
-    -   **Contribution:** Demonstrates that management control
-        scholarship is actively framing delegated AI decision rights and
-        control paradoxes.
-
-## 6. Emerging Governance Questions from Literature
-
-Reviewing these sources highlights a key management-control question
-regarding whether increasing formal human approval necessarily increases
-meaningful oversight:
-
--   **Policy & Regulatory Guidance:** Frequently recommends placing
-    Human-in-the-Loop (HITL) approval gates at consequential execution
-    boundaries (Level 4).
-
--   **Behavioural & Management Control Analysis:** Together, these
-    sources raise a management-control question about whether increasing
-    formal human approval necessarily increases meaningful oversight.
-    Seufert (2026) frames this as a conceptual Control Paradox, while
-    Issa et al. (2026) identify organisational conditions under which
-    delegation may occur without sufficient human examination.
-
-## 7. Research Trail & Evolution of Thinking
-
-<div class="research-trail">
-  <div><strong>What I Started With</strong><p>An initial focus on technical authorisation &amp; capability selection (which tool does an agent choose?).</p></div>
-  <div><strong>What Literature Discovery Revealed</strong><p>Hagar &amp; Diakopoulos (2026) define discretion as authority over underspecified intermediate choices. Capability selection is merely one downstream technical expression of broader delegated discretion.</p></div>
-  <div><strong>What Remains Unresolved</strong><p>Whether existing management and technical controls adequately govern these progressive forms of discretion as AI moves toward execution.</p></div>
-  <div><strong>Next Investigation (RN-002)</strong><p>What Does “Authority” Mean When an AI Agent Acts for an Employee?</p></div>
-</div>
-
-## 8. Next Steps for the Research Series
-
-This investigation generates specific, evidence-backed questions for
-subsequent Research Notes:
-
--   **RN-002:** *What does "authority" mean when an AI agent acts on
-    behalf of an employee?* (Investigating identity context propagation,
-    purpose-bound access tokens, and temporary delegation boundaries).
-
--   **RN-003:** *What makes human approval meaningful rather than
-    ceremonial?* (Examining the Control Paradox, UI mechanisms, and
-    cognitive friction to address superficial sign-off in Level 4
-    workflows).
-
--   **RN-004:** *When an agent delegates to another agent, what travels
-    with the task?* (Analysing context loss, security boundaries, and
-    accountability propagation in multi-agent pipelines).
-
-## 9. References
-
--   Australian Signals Directorate (ASD). (2026, August 11). *When AI agents take unexpected actions*. Cyber.gov.au.
-    [https://www.cyber.gov.au/about-us/view-all-content/news/when-ai-agents-take-unexpected-actions](https://www.cyber.gov.au/about-us/view-all-content/news/when-ai-agents-take-unexpected-actions)
-
--   Australian Signals Directorate (ASD). (2026, September 11). *Agentic AI harnesses*. Cyber.gov.au.
-    [https://www.cyber.gov.au/business-government/secure-design/artificial-intelligence/agentic-ai-harnesses](https://www.cyber.gov.au/business-government/secure-design/artificial-intelligence/agentic-ai-harnesses)
-
--   Hagar, N., & Diakopoulos, N. (2026, August 10). Runtime
-    configuration for situated governance of AI agents: a case study in
-    investigative journalism. *AI and Ethics*, 6, Article 456.
-    [https://doi.org/10.1007/s43681-026-01298-7](https://doi.org/10.1007/s43681-026-01298-7)
-
--   Issa, H., Petani, F. J., & Glavas, D. (2026, July 27). Agentic
-    Loafing: An AI Decision Delegation Risk. *Risk Analysis*, 46(8),
-    e70306.
-    [https://doi.org/10.1111/risa.70306](https://doi.org/10.1111/risa.70306)
-
--   OECD. (2026, September 16). *Agentic AI in organisations: Early
-    insights from practitioner interviews* (OECD Artificial Intelligence
-    Papers, No. 65). OECD Publishing, Paris.
-    [https://doi.org/10.1787/1257a26f-en](https://doi.org/10.1787/1257a26f-en)
-
--   Seufert, A. (2026, May 13). *Agentic AI in Management Control
-    Systems: A Decision Architecture for Governing AI Agents*. SSRN
-    Working Paper No. 6716098.
-    [https://doi.org/10.2139/ssrn.6716098](https://doi.org/10.2139/ssrn.6716098)
+<p>I selected six sources for their bearing on intermediate choices, execution and oversight. They differ in purpose and evidential weight. None examines Ravi’s case or validates this five-part classification.</p>
+
+<h3 id="choices-during-execution">Choices during execution</h3>
+
+<p>Hagar and Diakopoulos [1] compare three runtime configurations on a public-records task in investigative journalism. They examine how choices made during a task can be inspected. Their account helps explain why selecting a source, deciding when evidence is sufficient and referring a question to a person are consequential choices even within an agreed objective. The salary-review comparison is my application of that idea.</p>
+
+<p>The Australian Signals Directorate’s guidance on agentic AI harnesses [2] describes the software layer that manages context, tools and permissions. It points to places where an organisation could inspect or constrain the exercise of a choice. The seven governance dimensions used here are my analytical questions.</p>
+
+<p>A post published by the Directorate also recounts a reported gym-booking incident [3]. An agent made bookings beyond the permitted window and removed someone from a waiting list. Achieving a requested result can involve a route the user never approved. This reported incident illustrates a possible failure at Level 5. It cannot establish how frequently such failures occur.</p>
+
+<h3 id="oversight-and-organisational-conditions">Oversight and organisational conditions</h3>
+
+<p>Issa, Petani and Glavas [4] examine the unexamined transfer of decision authority in healthcare through professional podcasts and grey literature. They identify pressures to conform to performance expectations, isolation of responsibility and reliance on quantification. Whether comparable pressures affect salary reviews remains open.</p>
+
+<p>The OECD’s practitioner interviews [5] describe emerging applications, risks and governance practices across organisations. Seufert [6] approaches the question through management control theory. His working paper proposes a control paradox in which indiscriminate demands for approval may weaken managerial control. This is a theoretical argument, separate from the interview evidence.</p>
+
+<h2 id="emerging-governance-questions-from-literature">6. An unresolved governance question</h2>
+
+<p>When would another approval improve the review? If a manager sees only a completed dossier, another signature on the same material may leave the choice of peers untouched. An opportunity to inspect the comparison when it is made could matter more. The relative value of these interventions requires investigation.</p>
+
+<h2 id="research-trail-amp-evolution-of-thinking">7. Research trail and limitations</h2>
+
+<p>I started by asking which tool the agent chooses. I would now ask which decisions were still open when it reached for that tool. A manager can delegate the preparation of a case without intending to delegate the choice of who counts as a peer. The distinction is easy to miss if an audit begins with the final transaction.</p>
+
+<p>The scenario changes the instruction, available operations and potential consequences together. It cannot isolate a causal effect of any one of them. A different workflow could combine roles or assign their choices to different people. The source review was selective. Neither the number of forms nor their order has been established empirically.</p>
+
+<h2 id="next-steps-for-the-research-series">8. Questions carried forward</h2>
+
+<p>The September note left three questions for further study. What authority travels with a task performed on an employee’s behalf (RN-002)? What makes approval meaningful (RN-003)? When one agent delegates to another, which constraints and responsibilities follow the task (RN-004)? These are proposed lines of inquiry.</p>
+
+<h3 id="generative-ai-assistance">Generative AI assistance</h3>
+
+<p>OpenAI’s ChatGPT assisted with source recovery, reference checks, conceptual clarification, editing and formatting of the December revision. The salary-review scenario comes from the September note. No empirical results were generated.</p>
+
+<h2 id="references">References</h2>
+
+<ol>
+<li>Hagar, N., &amp; Diakopoulos, N. (2026). Runtime configuration for situated governance of AI agents: a case study in investigative journalism. AI and Ethics, 6, Article 456. <a href="https://doi.org/10.1007/s43681-026-01298-7">https://doi.org/10.1007/s43681-026-01298-7</a></li>
+<li>Australian Signals Directorate. (2026, 11 September). Agentic AI harnesses. Australian Cyber Security Centre. <a href="https://www.cyber.gov.au/publication/agentic-ai-harnesses">https://www.cyber.gov.au/publication/agentic-ai-harnesses</a></li>
+<li>Lucy B. (2026). When AI agents take unexpected actions. Australian Signals Directorate, Australian Cyber Security Centre. Reviewed 19 September 2026. <a href="https://www.cyber.gov.au/blog/when-ai-agents-take-unexpected-actions">https://www.cyber.gov.au/blog/when-ai-agents-take-unexpected-actions</a></li>
+<li>Issa, H., Petani, F. J., &amp; Glavas, D. (2026). Agentic loafing: An AI decision delegation risk. Risk Analysis, 46(8), e70306. <a href="https://doi.org/10.1111/risa.70306">https://doi.org/10.1111/risa.70306</a></li>
+<li>OECD. (2026). Agentic AI in organisations: Early insights from practitioner interviews. OECD Artificial Intelligence Papers, No. 65. OECD Publishing. <a href="https://doi.org/10.1787/1257a26f-en">https://doi.org/10.1787/1257a26f-en</a></li>
+<li>Seufert, A. (2026). Agentic AI in management control systems: A decision architecture for governing AI agents. SSRN working paper 6716098. Posted 13 May 2026. <a href="https://doi.org/10.2139/ssrn.6716098">https://doi.org/10.2139/ssrn.6716098</a></li>
+</ol>
