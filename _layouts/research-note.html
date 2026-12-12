@@ -13,6 +13,7 @@
   <meta name="citation_author" content="Veera Babu Tiragatla">
   <meta name="citation_publication_date" content="2026/09/24">
   <meta name="citation_pdf_url" content="{{ page.pdf_url | absolute_url }}">
+  {% if page.revision %}<meta name="DC.publisher" content="Veera Babu Tiragatla">{% endif %}
   <meta name="citation_technical_report_number" content="RN-001">
   <meta property="og:type" content="article">
   <meta property="og:title" content="{{ page.title | escape }}">
@@ -60,8 +61,8 @@
         "author": {"@id": "https://www.veerababutiragatla.com/#person"},
         "publisher": {"@id": "https://www.veerababutiragatla.com/#person"},
         "datePublished": "2026-09-24",
-        "dateModified": "2026-09-24",
-        "version": "1.0",
+        "dateModified": "{{ page.last_modified_at | date: '%Y-%m-%d' }}",
+        "version": "{{ page.revision | default: '1.0' }}",
         "identifier": "RN-001",
         "isPartOf": {"@type": "CreativeWorkSeries", "name": "Research Notes"},
         "encoding": {"@type": "MediaObject", "contentUrl": "{{ page.pdf_url | absolute_url }}", "encodingFormat": "application/pdf"},
@@ -90,15 +91,20 @@
     <header class="research-note-header">
       <p class="eyebrow">Research Note RN-001</p>
       <h1>{{ page.title }}</h1>
-      <p class="research-note-subtitle">{{ page.subtitle }}</p>
-      <p class="research-note-author"><strong>Veera Babu Tiragatla</strong><br>PhD Scholar, Business Management · SR University</p>
-      <p class="article-meta">Exploratory Research Note · Version 1.0 · September 2026<br>Research initiated · August 2026</p>
+      {% unless page.revision %}<p class="research-note-subtitle">{{ page.subtitle }}</p>{% endunless %}
+      <p class="research-note-author"><strong class="citation_author">Veera Babu Tiragatla</strong><br>PhD Scholar, Business Management · SR University</p>
+      <p class="article-meta">Exploratory Research Note · {% if page.revision %}Version {{ page.revision }} · 12 December 2026<br>Research initiated · August 2026 · First published 24 September 2026{% else %}Version 1.0 · September 2026<br>Research initiated · August 2026{% endif %}</p>
       <p class="research-disclaimer">Independent exploratory work. This Research Note is not peer reviewed and does not represent an official position or an approved doctoral research topic of SR University.</p>
       <div class="research-actions"><a class="button primary" href="{{ page.pdf_url | relative_url }}">Download PDF ↓</a><a class="button secondary" href="{{ '/research/' | relative_url }}">Research index</a></div>
     </header>
     <article class="article-content research-note-content">{{ content }}</article>
+    {% if page.revision %}
+    <section class="version-history" aria-labelledby="suggested-citation"><h2 id="suggested-citation">Suggested citation</h2>
+      <p>Tiragatla, V. B. (2026, 24 September). <cite>{{ page.title | escape }}</cite> Exploratory Research Note RN-001 (Version {{ page.revision }}, revised 12 December 2026). <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a></p>
+    </section>
+    {% endif %}
     <section class="research-follow" aria-labelledby="follow-research-title"><p class="eyebrow">Follow the research</p><h2 id="follow-research-title">Continue the conversation</h2><p>Interested in future Research Notes or in discussing enterprise AI governance? Connect through my existing professional channels.</p><p><a href="https://www.linkedin.com/in/veerababutiragatla/">LinkedIn</a> · <a href="{{ '/#connect' | relative_url }}">Contact and profile links</a></p></section>
-    <section class="version-history" aria-labelledby="version-history-title"><h2 id="version-history-title">Version history</h2><p><strong>Version 1.0 · September 2026</strong><br>First public edition prepared from research initiated in August 2026.</p></section>
+    <section class="version-history" aria-labelledby="version-history-title"><h2 id="version-history-title">Version history</h2>{% if page.revision %}<p><strong>Version {{ page.revision }} · 12 December 2026</strong><br>Clarified which choices remain open at each stage, the limits of the scenario and the supporting references.</p>{% endif %}<p><strong>Version 1.0 · September 2026</strong><br>First public edition prepared from research initiated in August 2026.</p></section>
   </main>
   <footer><span>© 2026 Veera Babu Tiragatla</span><span>Melbourne, Australia</span><span class="footer-reference"><a href="/research/">Research</a><a href="/official-profile/">Official profile</a></span></footer>
 </body>
